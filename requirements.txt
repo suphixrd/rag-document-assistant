@@ -1,0 +1,24 @@
+# Core dependencies
+langchain==0.1.0
+langchain-community==0.0.13
+langchain-core==0.1.10
+
+# Ollama
+ollama==0.1.6
+
+# Vector DB
+chromadb==0.4.22
+
+# PDF
+pypdf==4.0.1
+pdfplumber==0.11.0
+
+# Embeddings
+sentence-transformers==2.3.1
+
+# Utils
+python-dotenv==1.0.0
+tqdm==4.66.1
+
+# Not: numpy, sentence-transformers tarafından otomatik yüklenecek
+# Eğer hata alırsan: pip install numpy --only-binary :all:
