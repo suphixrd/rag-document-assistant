@@ -167,68 +167,62 @@ Cevap:"""
         if self.chain is None:
             raise ValueError("Önce setup_chain() çağırın!")
         
-        print(f"❓ Soru: {question}\n")
-        print("🤔 Düşünüyor...\n")
+        print(f" Soru: {question}\n")
+        print(" Düşünüyor...\n")
         
-        # Cevabı al
         answer = self.chain.invoke(question)
         
-        # Kaynak dokümanları al
         source_docs = self.retriever.invoke(question)
         contexts = [doc.page_content for doc in source_docs]
         
         print("=" * 80)
-        print("💡 CEVAP:")
+        print(" CEVAP:")
         print("=" * 80)
         print(answer)
         print("\n" + "=" * 80)
         
         # FAZ 2: GÜVENİLİRLİK DEĞERLENDİRMESİ
         if evaluate_quality:
-            print("🔍 GÜVENİLİRLİK ANALİZİ:")
+            print(" GÜVENİLİRLİK ANALİZİ:")
             print("=" * 80)
             
             try:
                 metrics = self.calculate_metrics(question, answer, contexts)
                 
-                print("\n📊 SKORLAR:")
+                print("\n SKORLAR:")
                 print("-" * 80)
-                
-                # Kaynak Kalitesi
+
                 ctx_score = metrics['context_quality']
-                print(f"🎯 Kaynak Kalitesi: {ctx_score:.2f}")
+                print(f" Kaynak Kalitesi: {ctx_score:.2f}")
                 if ctx_score > 0.7:
                     print("   ✅ Çok iyi! Doğru kaynaklar bulundu.")
                 elif ctx_score > 0.5:
                     print("   ⚠️  Orta. Kaynaklar kısmen alakalı.")
                 else:
                     print("   ❌ Düşük! Kaynaklar zayıf.")
-                
-                # Cevap Alakalılığı
+
                 rel_score = metrics['answer_relevance']
-                print(f"\n🎯 Cevap Alakalılığı: {rel_score:.2f}")
+                print(f"\n Cevap Alakalılığı: {rel_score:.2f}")
                 if rel_score > 0.7:
                     print("   ✅ Cevap soruyla çok alakalı!")
                 elif rel_score > 0.5:
                     print("   ⚠️  Cevap kısmen alakalı.")
                 else:
                     print("   ❌ Cevap soruyla alakasız!")
-                
-                # Sadakat (Faithfulness)
+
                 faith_score = metrics['faithfulness']
-                print(f"\n🎯 Metne Sadakat: {faith_score:.2f}")
+                print(f"\n Metne Sadakat: {faith_score:.2f}")
                 if faith_score > 0.6:
                     print("   ✅ Cevap kaynağa sadık!")
                 elif faith_score > 0.4:
                     print("   ⚠️  Kısmen uyduruyor olabilir.")
                 else:
                     print("   ❌ DİKKAT! Model uyduruyor olabilir!")
-                
-                # Genel Skor
+
                 avg_score = (ctx_score + rel_score + faith_score) / 3 * metrics['length_penalty']
                 
                 print(f"\n{'=' * 80}")
-                print(f"🏆 GENEL GÜVENILIRLIK SKORU: {avg_score:.2f}/1.00")
+                print(f" GENEL GÜVENILIRLIK SKORU: {avg_score:.2f}/1.00")
                 
                 if avg_score > 0.7:
                     print("✅ Bu cevaba GÜVENEBİLİRSİN!")
@@ -238,10 +232,10 @@ Cevap:"""
                     print("❌ Bu cevaba DİKKAT! Kaynağı kontrol et.")
                 
             except Exception as e:
-                print(f"⚠️  Değerlendirme hatası: {e}")
+                print(f"  Değerlendirme hatası: {e}")
         
         print("\n" + "=" * 80)
-        print("📚 KAYNAK PARÇALAR:")
+        print(" KAYNAK PARÇALAR:")
         print("=" * 80)
         
         for i, doc in enumerate(source_docs, 1):
@@ -263,8 +257,8 @@ def main():
     docs_dir.mkdir(exist_ok=True)
     
     print("=" * 80)
-    print("🤖 TRUSTWORTHY DOC ASSISTANT - FAZ 2")
-    print("📊 Güvenilirlik Ölçümü Aktif!")
+    print(" TRUSTWORTHY DOC ASSISTANT - FAZ 2")
+    print(" Güvenilirlik Ölçümü Aktif!")
     print("=" * 80)
     print()
     
@@ -273,11 +267,11 @@ def main():
     pdf_files = list(docs_dir.glob("*.pdf"))
     
     if not pdf_files:
-        print("⚠️  'documents/' klasöründe PDF bulunamadı!")
-        print("📝 Lütfen bir PDF dosyası ekleyin ve tekrar çalıştırın.\n")
+        print("  'documents/' klasöründe PDF bulunamadı!")
+        print(" Lütfen bir PDF dosyası ekleyin ve tekrar çalıştırın.\n")
         return
     
-    print(f"📁 {len(pdf_files)} PDF bulundu:\n")
+    print(f" {len(pdf_files)} PDF bulundu:\n")
     for i, pdf in enumerate(pdf_files, 1):
         print(f"  {i}. {pdf.name}")
     
@@ -295,7 +289,7 @@ def main():
         question = input("SEN: ").strip()
         
         if question.lower() in ['q', 'quit', 'çık', 'exit']:
-            print("\n👋 Görüşmek üzere!")
+            print("\n Görüşmek üzere!")
             break
         
         if not question:
@@ -304,7 +298,7 @@ def main():
         try:
             assistant.ask(question, evaluate_quality=True)
         except Exception as e:
-            print(f"\n❌ Hata: {e}\n")
+            print(f"\n Hata: {e}\n")
 
 
 if __name__ == "__main__":
