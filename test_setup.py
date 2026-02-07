@@ -1,10 +1,10 @@
 """
-Kurulum test scripti - Tüm bileşenlerin çalıştığını kontrol eder
+Kurulum test scripti 
 """
 
 def test_imports():
     """Gerekli kütüphanelerin yüklenip yüklenmediğini test et"""
-    print("🧪 Kütüphaneler test ediliyor...\n")
+    print(" Kütüphaneler test ediliyor...\n")
     
     tests = {
         "LangChain": lambda: __import__("langchain"),
@@ -19,7 +19,7 @@ def test_imports():
     for name, test_func in tests.items():
         try:
             test_func()
-            print(f"✅ {name}")
+            print(f" {name}")
             results.append(True)
         except ImportError as e:
             print(f"❌ {name} - HATA: {e}")
@@ -28,7 +28,7 @@ def test_imports():
     print()
     
     if all(results):
-        print("🎉 Tüm kütüphaneler başarıyla yüklendi!\n")
+        print("✅ Tüm kütüphaneler başarıyla yüklendi!\n")
         return True
     else:
         print("⚠️  Bazı kütüphaneler eksik. Lütfen şunu çalıştırın:")
@@ -38,7 +38,7 @@ def test_imports():
 
 def test_ollama():
     """Ollama'nın çalışıp çalışmadığını test et"""
-    print("🤖 Ollama bağlantısı test ediliyor...\n")
+    print(" Ollama bağlantısı test ediliyor...\n")
     
     try:
         import ollama
@@ -46,7 +46,7 @@ def test_ollama():
         # Mevcut modelleri listele
         models = ollama.list()
         print(f"✅ Ollama bağlantısı başarılı!")
-        print(f"📦 {len(models.get('models', []))} model yüklü\n")
+        print(f" {len(models.get('models', []))} model yüklü\n")
         
         # llama3.2:3b var mı kontrol et
         model_names = [m['name'] for m in models.get('models', [])]
@@ -61,7 +61,7 @@ def test_ollama():
         
     except Exception as e:
         print(f"❌ Ollama bağlantı hatası: {e}")
-        print("\n📝 Ollama kurulumu için:")
+        print("\n Ollama kurulumu için:")
         print("1. https://ollama.ai adresine git")
         print("2. İşletim sistemine uygun versiyonu indir")
         print("3. Kur ve 'ollama serve' komutunu çalıştır\n")
@@ -70,7 +70,7 @@ def test_ollama():
 
 def test_embeddings():
     """Embedding modelinin indirilip indirilmediğini test et"""
-    print("📊 Embedding modeli test ediliyor...\n")
+    print(" Embedding modeli test ediliyor...\n")
     
     try:
         from langchain_community.embeddings import HuggingFaceEmbeddings
@@ -94,7 +94,7 @@ def test_embeddings():
 
 def main():
     print("=" * 80)
-    print("🔍 TRUSTWORTHY DOC ASSISTANT - KURULUM TESTİ")
+    print(" TRUSTWORTHY DOC ASSISTANT - KURULUM TESTİ")
     print("=" * 80)
     print()
     
@@ -115,7 +115,7 @@ def main():
     print("=" * 80)
     
     if all_ok:
-        print("✨ KURULUM BAŞARILI! Artık app.py'yi çalıştırabilirsin.")
+        print("✅ KURULUM BAŞARILI! Artık app.py'yi çalıştırabilirsin.")
         print("\nKullanım:")
         print("1. documents/ klasörüne bir PDF ekle")
         print("2. python app.py komutunu çalıştır\n")
